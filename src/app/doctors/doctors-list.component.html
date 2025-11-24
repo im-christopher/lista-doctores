@@ -1,0 +1,36 @@
+<mat-toolbar color="primary" class="toolbar">
+  <mat-icon>fact_check</mat-icon>
+  <span class="title">Lista de Doctores</span>
+  <span class="spacer"></span>
+  <button mat-raised-button color="accent" routerLink="/doctores/nuevo" matTooltip="Agregar doctor">
+    <mat-icon>person_add</mat-icon>
+    Nuevo
+  </button>
+</mat-toolbar>
+
+<mat-list class="doctor-list" role="list">
+  <div mat-subheader>Total: {{ doctores().length }}</div>
+  @for (d of doctores(); track trackById($index, d)) {
+    <mat-list-item role="listitem">
+      <div matListItemTitle class="nombre">
+        <mat-icon class="bullet" fontIcon="person"></mat-icon>
+        {{ d.nombre }}
+      </div>
+      <div matListItemLine class="especialidad">{{ d.especialidad }}</div>
+      <div matListItemLine *ngIf="d.telefono">☎ {{ d.telefono }}</div>
+      <div matListItemLine *ngIf="d.email">✉ {{ d.email }}</div>
+      <div class="item-actions" matListItemMeta>
+        <button mat-icon-button routerLink="/doctores/{{d.id}}/editar" matTooltip="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="eliminar(d.id)" matTooltip="Eliminar">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-list-item>
+    <mat-divider></mat-divider>
+  }
+  @empty {
+    <div class="empty">No hay doctores.</div>
+  }
+</mat-list>
